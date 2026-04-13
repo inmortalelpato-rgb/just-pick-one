@@ -1,0 +1,12 @@
+workflows:
+  ios-build:
+    name: iOS Build
+    max_build_duration: 60
+    environment:
+      vars:
+        BUNDLE_ID: com.justpickone.app
+    scripts:
+      - npm install
+      - npx cap sync ios
+    artifacts:
+      - build/ios/**/*.ipa
